@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Còi Xe Thông Minh Speed FX Pro — Giới Thiệu Sản Phẩm &amp; Hướng Dẫn Sử Dụng | TỰ LÀM ĐIỆN TỬ</title>
+  <meta name="description" content="Cẩm nang giới thiệu sản phẩm và hướng dẫn sử dụng cụm còi xe máy thông minh Speed FX Pro (Duck Cop) ESP32-C3: Fast Boot < 1ms, 18+ âm mẫu, Web Studio 1-Click, Smart WiFi 3 kênh TRIG Bản 2. Sáng chế bởi TỰ LÀM ĐIỆN TỬ (Phạm Ngọc Tỷ).">
+  <meta name="keywords" content="còi xe máy thông minh, còi xe đổi tiếng, còi vịt xe máy, còi xi nhan esp32, speed fx pro, duck cop, tự làm điện tử, pam8403, còi xe độ, web serial">
+  <meta name="author" content="TỰ LÀM ĐIỆN TỬ (Phạm Ngọc Tỷ)">
+  <meta name="theme-color" content="#07090e">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Còi Xe Thông Minh Speed FX Pro — Giới Thiệu &amp; Hướng Dẫn Sử Dụng">
+  <meta property="og:description" content="Cụm còi xe máy đổi âm kỹ thuật số: Khởi động tức thì < 1ms, không tiếng bụp, 18+ âm mẫu, nạp nhạc 1-Click qua Web Serial và WiFi Portal 2 phút.">
+  <meta property="og:site_name" content="TỰ LÀM ĐIỆN TỬ">
+  <meta property="og:locale" content="vi_VN">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #07090e;
+      --bg-panel: #0d131f;
+      --bg-card: rgba(18, 25, 40, 0.85);
+      --border-dim: rgba(0, 240, 255, 0.15);
+      --border-bright: rgba(0, 240, 255, 0.45);
+      --cyan: #00f0ff;
+      --green: #00ff88;
+      --amber: #ffaa00;
+      --red: #ff2a5f;
+      --purple: #b026ff;
+      --text: #f0f4fc;
+      --text-muted: #8ca0ba;
+      --font-main: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text);
+      font-family: var(--font-main);
+      min-height: 100vh;
+      padding: 0 16px 70px;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.09) 0%, transparent 55%),
+        radial-gradient(circle at 90% 30%, rgba(176, 38, 255, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 8% 65%, rgba(0, 255, 136, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    .shell { width: 100%; max-width: 1220px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+
+    .hero {
+      position: relative;
+      margin-top: 18px;
+      background: linear-gradient(145deg, rgba(13, 19, 31, 0.96), rgba(10, 15, 26, 0.9));
+      border: 1px solid var(--border-bright);
+      border-radius: 24px;
+      padding: 30px 32px 26px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7), 0 0 35px rgba(0, 240, 255, 0.12);
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--green), var(--amber));
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      right: -120px;
+      top: -160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.14), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-logo {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(176, 38, 255, 0.28));
+      border: 1px solid var(--border-bright);
+      display: grid; place-items: center;
+      box-shadow: 0 0 28px rgba(0, 240, 255, 0.38);
+      flex-shrink: 0;
+      font-size: 34px;
+    }
+    .brand-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 4px; }
+    .brand h1 {
+      font-size: clamp(23px, 3.4vw, 34px);
+      font-weight: 800;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #ffffff 10%, var(--cyan) 65%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { margin-top: 6px; font-size: 13.5px; color: var(--text-muted); }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; font-family: var(--font-mono);
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge.green { background: rgba(0, 255, 136, 0.12); border-color: rgba(0, 255, 136, 0.4); color: var(--green); }
+    .badge.cyan { background: rgba(0, 240, 255, 0.12); border-color: rgba(0, 240, 255, 0.4); color: var(--cyan); }
+    .badge.amber { background: rgba(255, 170, 0, 0.12); border-color: rgba(255, 170, 0, 0.4); color: var(--amber); }
+    .badge.red { background: rgba(255, 42, 95, 0.12); border-color: rgba(255, 42, 95, 0.4); color: #ff6088; }
+    .badge.purple { background: rgba(176, 38, 255, 0.15); border-color: rgba(176, 38, 255, 0.45); color: #d47bff; }
+
+    .hero-tagline { margin-top: 20px; max-width: 840px; font-size: 15.5px; color: #cfdcf0; position: relative; z-index: 1; }
+    .hero-tagline strong { color: #fff; }
+    .hero-ctas { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 22px; border-radius: 12px;
+      font-size: 14px; font-weight: 800; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      font-family: var(--font-main);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), var(--green)); color: #05080d; box-shadow: 0 0 26px rgba(0, 240, 255, 0.45); }
+    .btn-primary:hover { box-shadow: 0 0 36px rgba(0, 255, 136, 0.65); }
+    .btn-ghost { background: rgba(0, 240, 255, 0.08); border-color: var(--border-bright); color: var(--cyan); }
+    .btn-ghost:hover { background: rgba(0, 240, 255, 0.16); box-shadow: 0 0 20px rgba(0, 240, 255, 0.22); }
+    .btn-warn { background: rgba(255, 170, 0, 0.1); border-color: rgba(255, 170, 0, 0.45); color: var(--amber); }
+
+    .hero-metrics { margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; position: relative; z-index: 1; }
+    .metric-card { background: rgba(7, 10, 18, 0.78); border: 1px solid var(--border-dim); border-radius: 14px; padding: 14px 16px; position: relative; overflow: hidden; }
+    .metric-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--cyan); }
+    .metric-card:nth-child(2)::before { background: var(--green); }
+    .metric-card:nth-child(3)::before { background: var(--amber); }
+    .metric-card:nth-child(4)::before { background: var(--purple); }
+    .metric-val { font-family: var(--font-mono); font-size: 24px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .metric-card:nth-child(2) .metric-val { color: var(--green); }
+    .metric-card:nth-child(3) .metric-val { color: var(--amber); }
+    .metric-card:nth-child(4) .metric-val { color: #d47bff; }
+    .metric-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+    .menu-bar {
+      position: sticky; top: 10px; z-index: 50;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-dim);
+      border-radius: 16px;
+      padding: 10px 12px;
+      display: flex; gap: 6px; overflow-x: auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .menu-bar a {
+      padding: 8px 13px; border-radius: 10px; text-decoration: none;
+      color: var(--text-muted); font-size: 13px; font-weight: 600; white-space: nowrap;
+      border: 1px solid transparent; transition: all 0.18s ease;
+    }
+    .menu-bar a:hover { color: #fff; background: rgba(0, 240, 255, 0.08); }
+    .menu-bar a.active { color: #05080d; background: linear-gradient(135deg, var(--cyan), var(--green)); font-weight: 800; box-shadow: 0 0 16px rgba(0, 240, 255, 0.35); }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      backdrop-filter: blur(10px);
+      scroll-margin-top: 78px;
+    }
+    .section-head { display: flex; align-items: flex-start; gap: 14px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--border-dim); flex-wrap: wrap; }
+    .section-num {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: rgba(0, 240, 255, 0.12); border: 1px solid var(--cyan); color: var(--cyan);
+      display: grid; place-items: center; font-family: var(--font-mono); font-weight: 800; font-size: 15px; flex-shrink: 0;
+    }
+    .section-title-wrap h2 { font-size: clamp(19px, 2.4vw, 24px); font-weight: 800; color: #fff; line-height: 1.25; }
+    .section-title-wrap p { font-size: 13.5px; color: var(--text-muted); margin-top: 3px; }
+    .section-head .badge { margin-left: auto; }
+
+    .lead { color: var(--text-muted); font-size: 14.5px; margin-bottom: 18px; }
+    .lead strong { color: #fff; }
+    code {
+      font-family: var(--font-mono); font-size: 12.5px;
+      background: rgba(0, 240, 255, 0.09); border: 1px solid rgba(0, 240, 255, 0.2);
+      color: #a9f6ff; padding: 1px 6px; border-radius: 5px; word-break: break-word;
+    }
+    a.inline-link { color: var(--cyan); font-weight: 700; text-decoration: none; }
+    a.inline-link:hover { text-decoration: underline; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+
+    .box {
+      background: var(--bg-panel); border: 1px solid var(--border-dim);
+      border-radius: 14px; padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .box:hover { border-color: var(--border-bright); }
+    .box.highlight { border-color: rgba(0, 255, 136, 0.45); background: linear-gradient(180deg, rgba(0, 255, 136, 0.07), var(--bg-panel) 55%); }
+    .box.cyan-tint { border-color: rgba(0, 240, 255, 0.4); background: linear-gradient(180deg, rgba(0, 240, 255, 0.07), var(--bg-panel) 55%); }
+    .box.amber-tint { border-color: rgba(255, 170, 0, 0.4); background: linear-gradient(180deg, rgba(255, 170, 0, 0.06), var(--bg-panel) 55%); }
+    .box-icon { font-size: 26px; line-height: 1; }
+    .box h3 { font-size: 16.5px; font-weight: 700; color: #fff; }
+    .box h4 { font-size: 15.5px; font-weight: 700; color: #fff; }
+    .box p, .box li { font-size: 13.5px; color: var(--text-muted); }
+    .box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+    .box strong { color: #eaf2ff; }
+
+    .step-num {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: rgba(0, 240, 255, 0.14); border: 1px solid var(--cyan); color: var(--cyan);
+      display: grid; place-items: center; font-family: var(--font-mono); font-weight: 800; font-size: 13px; flex-shrink: 0;
+    }
+    .alert { margin-top: 16px; padding: 13px 16px; border-radius: 12px; font-size: 13.5px; border: 1px solid; display: flex; gap: 10px; align-items: flex-start; }
+    .alert.warn { background: rgba(255, 170, 0, 0.08); border-color: rgba(255, 170, 0, 0.4); color: #ffd070; }
+    .alert.info { background: rgba(0, 240, 255, 0.07); border-color: rgba(0, 240, 255, 0.35); color: #bfe9ff; }
+    .alert.good { background: rgba(0, 255, 136, 0.07); border-color: rgba(0, 255, 136, 0.35); color: #b5ffd9; }
+
+    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border-dim); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(140, 160, 186, 0.14); vertical-align: top; }
+    th { background: rgba(0, 240, 255, 0.08); color: var(--cyan); font-weight: 700; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td { color: #cfdcf0; }
+    td strong { color: #fff; }
+    tr.row-good td:first-child { color: var(--green); font-weight: 700; }
+    tr.row-warn td:first-child { color: var(--amber); font-weight: 700; }
+    tr.row-bad td:first-child { color: #ff6088; font-weight: 700; }
+
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab-btn, .filter-btn {
+      padding: 8px 15px; border-radius: 10px;
+      background: rgba(13, 19, 31, 0.9); border: 1px solid var(--border-dim);
+      color: var(--text-muted); font-family: var(--font-main); font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tab-btn:hover, .filter-btn:hover { color: #fff; border-color: var(--border-bright); }
+    .tab-btn.active, .filter-btn.active { background: linear-gradient(135deg, var(--cyan), var(--green)); color: #05080d; border-color: transparent; box-shadow: 0 0 16px rgba(0, 240, 255, 0.3); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 14px; }
+    .slot-card { background: var(--bg-panel); border: 1px solid var(--border-dim); border-radius: 12px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; transition: border-color 0.16s ease, transform 0.16s ease; }
+    .slot-card:hover { border-color: var(--border-bright); transform: translateY(-2px); }
+    .slot-card.hidden { display: none; }
+    .slot-icon { width: 42px; height: 42px; border-radius: 10px; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.22); display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .slot-idx { font-family: var(--font-mono); font-size: 10.5px; color: var(--cyan); font-weight: 700; }
+    .slot-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .slot-desc { font-size: 12px; color: var(--text-muted); }
+    .slot-flags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .slot-flags .tag { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; letter-spacing: 0.03em; }
+    .tag.safe { background: rgba(0, 255, 136, 0.15); color: var(--green); border: 1px solid rgba(0, 255, 136, 0.38); }
+    .tag.boot { background: rgba(255, 170, 0, 0.15); color: var(--amber); border: 1px solid rgba(255, 170, 0, 0.4); }
+
+    .wiring-stage { background: radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.08), #070b13 70%); border: 1px solid var(--border-dim); border-radius: 16px; padding: 14px; overflow-x: auto; }
+    .wiring-stage svg { display: block; width: 100%; min-width: 760px; height: auto; }
+    .wire-el { cursor: pointer; transition: opacity 0.15s ease; }
+    .wire-el:hover { opacity: 0.75; }
+    .wire-el.selected { filter: drop-shadow(0 0 6px currentColor); stroke-width: 4.5; }
+    .wire-info { margin-top: 12px; padding: 13px 16px; border-radius: 12px; background: rgba(0, 240, 255, 0.07); border: 1px solid rgba(0, 240, 255, 0.32); font-size: 13.5px; color: #d6ecff; min-height: 52px; }
+    .wire-info strong { color: var(--cyan); }
+    .wire-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; font-family: var(--font-mono); margin-right: 4px; }
+    .wire-red { background: rgba(255, 42, 95, 0.2); color: #ff6b8f; border: 1px solid #ff2a5f; }
+    .wire-black { background: rgba(140, 160, 186, 0.2); color: #d7e2f0; border: 1px solid #8ca0ba; }
+    .wire-cyan { background: rgba(0, 240, 255, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+    .wire-yellow { background: rgba(255, 170, 0, 0.18); color: #ffc247; border: 1px solid var(--amber); }
+    .wire-green { background: rgba(0, 255, 136, 0.15); color: var(--green); border: 1px solid var(--green); }
+
+    .studio-mock { background: #090d16; border: 1px solid var(--border-bright); border-radius: 16px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), 0 0 24px rgba(0, 240, 255, 0.1); margin-bottom: 20px; }
+    .mock-chrome { background: #111827; padding: 10px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .mock-dots { display: flex; gap: 6px; }
+    .mock-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .mock-dots span:nth-child(1) { background: #ff5f57; }
+    .mock-dots span:nth-child(2) { background: #febc2e; }
+    .mock-dots span:nth-child(3) { background: #28c840; }
+    .mock-url { flex: 1; background: #070b13; border: 1px solid rgba(0, 240, 255, 0.22); border-radius: 8px; padding: 5px 11px; font-family: var(--font-mono); font-size: 12px; color: #9defff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mock-body { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .mock-boot-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 170, 0, 0.07); border: 1px solid rgba(255, 170, 0, 0.32); }
+    .mock-boot-bar h4 { font-size: 14px; color: var(--amber); margin-right: auto; }
+    .mock-chip { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; border: 1px solid rgba(255, 255, 255, 0.16); background: #0d131f; color: #dbe9ff; cursor: pointer; font-family: var(--font-main); }
+    .mock-chip.on { background: rgba(0, 255, 136, 0.16); border-color: var(--green); color: var(--green); }
+    .mock-chip.off { background: rgba(255, 42, 95, 0.14); border-color: rgba(255, 42, 95, 0.55); color: #ff6b8f; }
+    .mock-trig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .trig-card { background: #0d131f; border: 1px solid var(--border-dim); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; cursor: pointer; transition: all 0.16s ease; user-select: none; }
+    .trig-card:hover { border-color: var(--border-bright); }
+    .trig-card.high { border-color: var(--green); background: rgba(0, 255, 136, 0.08); box-shadow: 0 0 18px rgba(0, 255, 136, 0.16); }
+    .trig-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-family: var(--font-mono); color: var(--text-muted); }
+    .trig-state { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; background: rgba(140, 160, 186, 0.16); color: var(--text-muted); }
+    .trig-card.high .trig-state { background: rgba(0, 255, 136, 0.2); color: var(--green); }
+    .trig-title { font-size: 14px; font-weight: 700; color: #fff; }
+    .trig-slot { font-size: 12px; color: var(--cyan); font-family: var(--font-mono); }
+    .mock-main-grid { display: grid; grid-template-columns: 220px 1fr; gap: 12px; }
+    .mock-slots { background: #0d131f; border: 1px solid var(--border-dim); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mock-slots-title { font-size: 11px; font-family: var(--font-mono); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+    .mock-slot-btn { text-align: left; padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #cfdcf0; font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 7px; font-family: var(--font-main); }
+    .mock-slot-btn:hover { background: rgba(0, 240, 255, 0.07); }
+    .mock-slot-btn.active { background: rgba(0, 240, 255, 0.14); border-color: rgba(0, 240, 255, 0.45); color: #fff; }
+    .mock-player { background: #0d131f; border: 1px solid var(--border-dim); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .mock-player-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mock-player-head strong { font-size: 14.5px; color: #fff; }
+    .mock-wave { width: 100%; height: 62px; border-radius: 8px; background: rgba(0, 240, 255, 0.04); border: 1px solid rgba(0, 240, 255, 0.16); }
+    .mock-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px; color: var(--text-muted); }
+    .mock-sliders label { display: flex; flex-direction: column; gap: 4px; }
+    .mock-sliders input[type="range"] { accent-color: var(--cyan); width: 100%; }
+    .mock-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mock-toast { font-family: var(--font-mono); font-size: 12px; color: var(--green); min-height: 18px; }
+
+    .faq-list { display: flex; flex-direction: column; gap: 11px; }
+    details.faq-item { background: var(--bg-panel); border: 1px solid var(--border-dim); border-radius: 12px; padding: 13px 16px; transition: border-color 0.16s ease; }
+    details.faq-item[open] { border-color: var(--border-bright); }
+    details.faq-item summary { cursor: pointer; font-size: 14.5px; font-weight: 700; color: var(--green); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: '+'; font-family: var(--font-mono); font-size: 18px; color: var(--cyan); flex-shrink: 0; }
+    details.faq-item[open] summary::after { content: '-'; }
+    details.faq-item .faq-a { margin-top: 9px; padding-top: 9px; border-top: 1px solid rgba(140, 160, 186, 0.14); font-size: 13.5px; color: var(--text-muted); }
+
+    .portal-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; align-items: center; }
+    .phone-mock { max-width: 270px; margin: 0 auto; background: #0b101b; border: 2px solid var(--border-bright); border-radius: 26px; padding: 14px 12px 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 26px rgba(0, 240, 255, 0.18); }
+    .phone-notch { width: 70px; height: 6px; border-radius: 999px; background: #1e293b; margin: 0 auto 12px; }
+    .phone-status { display: flex; justify-content: space-between; font-size: 10.5px; font-family: var(--font-mono); color: var(--text-muted); margin-bottom: 8px; }
+    .phone-ssid { text-align: center; font-family: var(--font-mono); font-size: 12.5px; color: var(--green); font-weight: 700; margin-bottom: 10px; }
+    .phone-card { background: #0d131f; border: 1px solid var(--border-dim); border-radius: 10px; padding: 10px; font-size: 11.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+    .phone-card strong { color: var(--cyan); font-size: 12px; }
+    .phone-btn { margin-top: 2px; text-align: center; padding: 5px 8px; border-radius: 7px; background: rgba(0, 240, 255, 0.14); border: 1px solid rgba(0, 240, 255, 0.4); color: var(--cyan); font-weight: 700; font-size: 11px; }
+
+    .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .spec-item { background: var(--bg-panel); border: 1px solid var(--border-dim); border-radius: 12px; padding: 13px 15px; }
+    .spec-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+    .spec-val { font-size: 14.5px; font-weight: 700; color: #fff; margin-top: 3px; }
+    .spec-val small { display: block; font-size: 12px; font-weight: 400; color: var(--text-muted); margin-top: 2px; }
+
+    .footer { text-align: center; padding: 28px 16px 10px; border-top: 1px solid var(--border-dim); color: var(--text-muted); font-size: 13.5px; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center; }
+    .footer-links a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { text-decoration: underline; }
+    .footer-copy { font-size: 12px; color: #586e8a; }
+
+    @media (max-width: 960px) {
+      .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .portal-grid, .mock-main-grid { grid-template-columns: 1fr; }
+      .mock-slots { flex-direction: row; flex-wrap: wrap; }
+      .mock-slot-btn { width: calc(50% - 4px); }
+    }
+    @media (max-width: 680px) {
+      body { padding: 0 10px 56px; }
+      .hero { padding: 20px 18px; }
+      .section-card { padding: 20px 16px; }
+      .grid-2, .grid-3, .grid-4, .mock-trig-grid { grid-template-columns: 1fr; }
+      .menu-bar { top: 6px; }
+      .section-head .badge { margin-left: 0; }
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      .menu-bar, .hero-ctas, .tab-bar, .mock-actions, .filter-bar { display: none; }
+      .section-card, .hero, .box, .slot-card { background: #fff; color: #111; border-color: #bbb; box-shadow: none; }
+      .tab-panel { display: block; margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">🦆</div>
+          <div>
+            <div class="brand-kicker">TỰ LÀM ĐIỆN TỬ • SẢN PHẨM SÁNG CHẾ</div>
+            <h1>Còi Xe Thông Minh Speed FX Pro</h1>
+            <p class="brand-sub">Duck Cop • ESP32-C3 • Hệ thống còi xe máy đổi âm kỹ thuật số đỉnh cao</p>
+          </div>
+        </div>
+        <div class="hero-badges">
+          <span class="badge green">● v2.1 • 18 ÂM</span>
+          <span class="badge cyan">⚡ FAST BOOT &lt; 1 MS</span>
+          <span class="badge amber">📡 WIFI TIMEOUT 2 PHÚT</span>
+          <span class="badge purple">🛡️ CHỐNG NƯỚC NGUYÊN KHỐI</span>
+        </div>
+      </div>
+      <p class="hero-tagline">
+        Giới thiệu sản phẩm và hướng dẫn sử dụng trọn bộ: <strong>đổi 18+ tiếng ngay trên tay lái</strong>,
+        nạp nhạc MP3/WAV trong 3 giây qua Web Studio, cấu hình 3 kênh TRIG thông minh và WiFi Portal tự ngắt sau 2 phút.
+        Được thiết kế, lắp ráp và đổ keo <strong>bởi TỰ LÀM ĐIỆN TỬ (Phạm Ngọc Tỷ)</strong>.
+      </p>
+      <div class="hero-ctas">
+        <a href="https://phamngocty.github.io/duck-cop-web/" class="btn btn-primary" target="_blank" rel="noopener">🌐 MỞ WEB STUDIO 1-CLICK</a>
+        <a href="#chap-flash" class="btn btn-ghost">⚡ XEM CÁCH NẠP NHẠC</a>
+        <a href="#chap-operate" class="btn btn-warn">📖 HƯỚNG DẪN SỬ DỤNG</a>
+        <button type="button" class="btn btn-ghost" id="btnPrint">🖨️ IN HƯỚNG DẪN</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-card"><div class="metric-val">&lt; 1 ms</div><div class="metric-label">Khởi động tức thì • 0% WiFi/LwIP</div></div>
+        <div class="metric-card"><div class="metric-val">18+</div><div class="metric-label">Âm thanh mẫu nhúng sẵn</div></div>
+        <div class="metric-card"><div class="metric-val">20</div><div class="metric-label">Slot tối đa • tự fallback Slot 0</div></div>
+        <div class="metric-card"><div class="metric-val">3</div><div class="metric-label">Kênh TRIG Active HIGH (Bản 2)</div></div>
+      </div>
+    </header>
+
+    <nav class="menu-bar" aria-label="Mục lục hướng dẫn">
+      <a href="#chap-breakthrough">01 Đột phá</a>
+      <a href="#chap-firmware">02 Bản FW</a>
+      <a href="#chap-studio">03 Web Studio</a>
+      <a href="#chap-compare">04 So sánh</a>
+      <a href="#chap-wiring">05 Lắp đặt</a>
+      <a href="#chap-operate">06 Sử dụng</a>
+      <a href="#chap-sounds">07 18 Âm</a>
+      <a href="#chap-flash">08 Nạp &amp; WiFi</a>
+      <a href="#chap-specs">09 Thông số &amp; FAQ</a>
+    </nav>
+
+    <section class="section-card" id="chap-breakthrough">
+      <div class="section-head">
+        <div class="section-num">01</div>
+        <div class="section-title-wrap">
+          <h2>Điểm Đột Phá Của Speed FX Pro</h2>
+          <p>Thiết kế chuyên cho xe máy thực tế: không bụp tiếng, không lag, không app rườm rà</p>
+        </div>
+        <span class="badge cyan">DUCK COP CORE</span>
+      </div>
+      <div class="grid-3">
+        <div class="box highlight">
+          <div class="box-icon">⚡</div>
+          <h3>Fast Boot &lt; 1 ms</h3>
+          <p>Chạy firmware <strong>ban_1_no_wifi</strong> (<code>ENABLE_WIFI=0</code>): loại bỏ hoàn toàn WiFi/LwIP, khởi động tức thì và chỉ phát đúng tiếng khi có xung điện xi nhan/phanh.</p>
+        </div>
+        <div class="box cyan-tint">
+          <div class="box-icon">🔊</div>
+          <h3>100% RAW PWM + Chống Pop</h3>
+          <p>Xuất âm thanh trực tiếp LEDC PWM 8-bit <strong>156.25 kHz</strong> trên <code>GPIO3</code>. PWM giữ mức DC trung tâm để triệt tiêu tiếng bụp khi bật/tắt nguồn.</p>
+        </div>
+        <div class="box">
+          <div class="box-icon">💾</div>
+          <h3>Sound Bank 18+ / 20 Slot</h3>
+          <p>Gói <code>sound_bank.bin</code> (~2.06MB) nằm tại Flash <code>0x1E0000</code>, hỗ trợ tối đa <strong>20 slot</strong>. Nếu dữ liệu âm thanh lỗi, tự phục hồi về <strong>Slot 0 — Vịt Còi Xe Chuẩn</strong>.</p>
+        </div>
+        <div class="box">
+          <div class="box-icon">🌐</div>
+          <h3>Web Studio 1-Click</h3>
+          <p>Không cần cài app, không cần tài khoản. Mở Chrome/Edge trên máy tính hoặc Android OTG, cắm cáp data, chọn tiếng và nạp Web Serial chỉ trong khoảng 3 giây.</p>
+        </div>
+        <div class="box">
+          <div class="box-icon">📡</div>
+          <h3>Smart WiFi 3 Kênh (Bản 2)</h3>
+          <p>3 ngõ Active HIGH: <code>GPIO1</code> xi nhan, <code>GPIO5</code> phanh/stop, <code>GPIO4</code> số lùi/nút phụ. Giữ <strong>BOOT ≥ 3 giây</strong> để mở WiFi <code>COI-XE-SMART</code>, không lưu trạng thái, <strong>tự tắt sau 2 phút timeout</strong>.</p>
+        </div>
+        <div class="box highlight">
+          <div class="box-icon">👋</div>
+          <h3>Âm Chào &amp; Tự Nhận Diện</h3>
+          <p>Bản 2 phát âm chào khởi động mặc định <strong>Slot 5 — Chào khởi CarPlay VF3</strong>. Khi nạp, công cụ đọc marker <code>DUCK_FW_BAN1</code> / <code>DUCK_FW_BAN2</code> tại <code>0x10000</code> để bật hoặc tắt âm chào phù hợp.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-firmware">
+      <div class="section-head">
+        <div class="section-num">02</div>
+        <div class="section-title-wrap">
+          <h2>Chọn Đúng Bản Firmware Cho Xe</h2>
+          <p>Hai bản tối ưu hai nhu cầu: còi xi nhan/phản xạ nhanh và bộ não Smart WiFi 3 kênh</p>
+        </div>
+        <span class="badge amber">2 BIẾN THỂ</span>
+      </div>
+      <div class="grid-2">
+        <div class="box cyan-tint">
+          <h4><span class="badge cyan">BẢN 1</span> ban_1_no_wifi</h4>
+          <ul>
+            <li><strong>Bật WiFi:</strong> <code>ENABLE_WIFI=0</code> — 0% WiFi/LwIP, Fast Boot dưới 1 ms.</li>
+            <li><strong>Nguồn:</strong> 12V kích theo dây xi nhan hoặc phanh, dây đỏ (+) / dây đen (-) mass sườn.</li>
+            <li><strong>Ngõ kích:</strong> xung xi nhan/phanh đánh thức mạch; tự phát lặp có khoảng nghỉ <strong>1500 ms</strong>.</li>
+            <li><strong>Đổi tiếng:</strong> nhấn nhả nhanh nút <code>GPIO1</code> (<code>EXT_BUTTON_PIN</code>, Active LOW) hoặc <code>BOOT GPIO9</code> từ 35 ms đến 1500 ms để xoay slot, tự phát thử và lưu NVS <code>coi_config/slot</code> + RTC SRAM.</li>
+            <li><strong>Âm chào:</strong> tự động tắt khi nạp Bản 1 (trailer <code>BOOT = 255</code>).</li>
+          </ul>
+        </div>
+        <div class="box highlight">
+          <h4><span class="badge green">BẢN 2</span> ban_2_smart_wifi</h4>
+          <ul>
+            <li><strong>Bật WiFi:</strong> <code>ENABLE_WIFI=1</code>, nguồn điện theo <strong>ACC</strong>.</li>
+            <li><strong>3 ngõ TRIG Active HIGH:</strong> <code>GPIO1</code> Xi nhan, <code>GPIO5</code> Phanh/Stop, <code>GPIO4</code> Số lùi/Nút phụ; chống dội <strong>debounce 15 ms</strong>.</li>
+            <li><strong>Mặc định:</strong> slot <code>[0, 1, 2]</code>, chế độ <code>[0, 0, 1]</code> (<code>0</code> phát 1 lần, <code>1</code> lặp khi giữ HIGH); lưu NVS <code>chX_slot</code>, <code>chX_mode</code>.</li>
+            <li><strong>Âm chào khởi động:</strong> mặc định <strong>Slot 5 — Chào khởi CarPlay VF3</strong> khi bật ACC không kênh nào HIGH.</li>
+            <li><strong>WiFi Portal:</strong> giữ <code>BOOT ≥ 3000 ms</code> bật SoftAP <code>COI-XE-SMART</code> tại <code>http://192.168.4.1</code> (DNS captive portal); tắt mặc định, không lưu trạng thái, <strong>tự tắt sau 120000 ms (2 phút timeout)</strong>.</li>
+            <li><strong>Đổi tiếng nhanh:</strong> khi kênh đang HIGH, nhấn nhả nhanh <code>BOOT 35–1500 ms</code> để đổi slot riêng kênh đó và phát thử.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="alert info">
+        <span>💡</span>
+        <div><strong>Tự nhận diện firmware khi nạp:</strong> công cụ đọc vùng app <code>0x10000</code> để tìm marker <code>DUCK_FW_BAN1</code> hoặc <code>DUCK_FW_BAN2</code>. Với Bản 1, âm chào khởi động được tự động tắt (<code>BOOT = 255</code>); với Bản 2, gói nạp kèm cấu hình 3 kênh TRIG.</div>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-studio">
+      <div class="section-head">
+        <div class="section-num">03</div>
+        <div class="section-title-wrap">
+          <h2>Làm Chủ Web Studio Bằng 1 Cái Nhấp</h2>
+          <p>Bản mô phỏng trực quan giao diện Web Studio thật • nhấp thử các nút để trải nghiệm</p>
+        </div>
+        <span class="badge green">INTERACTIVE DEMO</span>
+      </div>
+      <div class="studio-mock">
+        <div class="mock-chrome">
+          <div class="mock-dots"><span></span><span></span><span></span></div>
+          <div class="mock-url">https://phamngocty.github.io/duck-cop-web/ • Web Serial ESP32-C3</div>
+        </div>
+        <div class="mock-body">
+          <div class="mock-actions">
+            <button type="button" class="mock-chip" data-toast="Mở thư viện 18+ âm mẫu sẵn có!">🎵 Thư Viện Mẫu (19+)</button>
+            <button type="button" class="mock-chip" data-toast="Đã xuất gói sound_bank.bin về máy!">📦 Xuất sound_bank.bin</button>
+            <button type="button" class="mock-chip on" data-toast="Đang nạp sound_bank.bin qua Web Serial (~3s)...">⚡ Nạp Còi Xe (Web Serial)</button>
+            <button type="button" class="mock-chip" data-toast="Tự dò cổng USB ESP32-C3 và nạp bằng esptool...">🛠️ Tự Dò &amp; Nạp (esptool)</button>
+          </div>
+          <div class="mock-boot-bar">
+            <h4>👋 Âm thanh chào khởi động (Bản 2)</h4>
+            <span class="mock-chip on" id="mockBootSlot">Slot 5 — Chào khởi CarPlay VF3</span>
+            <button type="button" class="mock-chip on" id="mockBootToggle">🔊 Tiếng chào: BẬT</button>
+          </div>
+          <div class="mock-trig-grid">
+            <div class="trig-card" data-trig="TRIG_1">
+              <div class="trig-head"><span>TRIG_1 • GPIO1</span><span class="trig-state">LOW</span></div>
+              <div class="trig-title">Xi Nhan</div>
+              <div class="trig-slot">Slot 0 • Phát 1 lần</div>
+            </div>
+            <div class="trig-card" data-trig="TRIG_2">
+              <div class="trig-head"><span>TRIG_2 • GPIO5</span><span class="trig-state">LOW</span></div>
+              <div class="trig-title">Phanh / Stop</div>
+              <div class="trig-slot">Slot 1 • Phát 1 lần</div>
+            </div>
+            <div class="trig-card high" data-trig="TRIG_3">
+              <div class="trig-head"><span>TRIG_3 • GPIO4</span><span class="trig-state">HIGH</span></div>
+              <div class="trig-title">Số lùi / Nút phụ</div>
+              <div class="trig-slot">Slot 2 • Lặp khi giữ HIGH</div>
+            </div>
+          </div>
+          <div class="mock-main-grid">
+            <div class="mock-slots">
+              <div class="mock-slots-title">Chọn Slot 0–5</div>
+              <button type="button" class="mock-slot-btn active" data-slot="0" data-name="Slot 0 — Vịt Còi Xe Chuẩn">🦆 Slot 0 — Vịt Còi Xe Chuẩn</button>
+              <button type="button" class="mock-slot-btn" data-slot="1" data-name="Slot 1 — Vịt Kêu Đơn">🦆 Slot 1 — Vịt Kêu Đơn</button>
+              <button type="button" class="mock-slot-btn" data-slot="2" data-name="Slot 2 — Vịt Còi Đôi">🦆 Slot 2 — Vịt Còi Đôi</button>
+              <button type="button" class="mock-slot-btn" data-slot="3" data-name="Slot 3 — Bò Rống">🐮 Slot 3 — Bò Rống</button>
+              <button type="button" class="mock-slot-btn" data-slot="4" data-name="Slot 4 — Còi Cảnh Sát">🚨 Slot 4 — Còi Cảnh Sát</button>
+              <button type="button" class="mock-slot-btn" data-slot="5" data-name="Slot 5 — Chào Khởi CarPlay VF3">👋 Slot 5 — Chào Khởi CarPlay VF3</button>
+            </div>
+            <div class="mock-player">
+              <div class="mock-player-head">
+                <strong id="mockSlotTitle">Slot 0 — Vịt Còi Xe Chuẩn</strong>
+                <span class="badge cyan">MP3/WAV • Peak 98%</span>
+              </div>
+              <svg class="mock-wave" viewBox="0 0 520 62" preserveAspectRatio="none" aria-hidden="true">
+                <g fill="#00f0ff" opacity="0.75">
+                  <rect x="8" y="24" width="6" height="14" rx="2"/><rect x="18" y="16" width="6" height="30" rx="2"/><rect x="28" y="8" width="6" height="46" rx="2"/><rect x="38" y="14" width="6" height="34" rx="2"/><rect x="48" y="22" width="6" height="18" rx="2"/><rect x="60" y="10" width="6" height="42" rx="2"/><rect x="70" y="6" width="6" height="50" rx="2"/><rect x="80" y="18" width="6" height="26" rx="2"/><rect x="92" y="12" width="6" height="38" rx="2"/><rect x="102" y="20" width="6" height="22" rx="2"/><rect x="114" y="8" width="6" height="46" rx="2"/><rect x="124" y="16" width="6" height="30" rx="2"/><rect x="136" y="24" width="6" height="14" rx="2"/><rect x="148" y="12" width="6" height="38" rx="2"/><rect x="158" y="6" width="6" height="50" rx="2"/><rect x="170" y="18" width="6" height="26" rx="2"/><rect x="180" y="22" width="6" height="18" rx="2"/><rect x="192" y="10" width="6" height="42" rx="2"/><rect x="202" y="14" width="6" height="34" rx="2"/><rect x="214" y="24" width="6" height="14" rx="2"/><rect x="226" y="8" width="6" height="46" rx="2"/><rect x="236" y="16" width="6" height="30" rx="2"/><rect x="248" y="20" width="6" height="22" rx="2"/><rect x="260" y="10" width="6" height="42" rx="2"/><rect x="270" y="6" width="6" height="50" rx="2"/><rect x="282" y="18" width="6" height="26" rx="2"/><rect x="292" y="22" width="6" height="18" rx="2"/><rect x="304" y="12" width="6" height="38" rx="2"/><rect x="314" y="20" width="6" height="22" rx="2"/><rect x="326" y="8" width="6" height="46" rx="2"/><rect x="336" y="16" width="6" height="30" rx="2"/><rect x="348" y="24" width="6" height="14" rx="2"/><rect x="360" y="10" width="6" height="42" rx="2"/><rect x="370" y="6" width="6" height="50" rx="2"/><rect x="382" y="18" width="6" height="26" rx="2"/><rect x="392" y="24" width="6" height="14" rx="2"/><rect x="404" y="12" width="6" height="38" rx="2"/><rect x="414" y="18" width="6" height="26" rx="2"/><rect x="426" y="8" width="6" height="46" rx="2"/><rect x="436" y="16" width="6" height="30" rx="2"/><rect x="448" y="22" width="6" height="18" rx="2"/><rect x="460" y="10" width="6" height="42" rx="2"/><rect x="470" y="18" width="6" height="26" rx="2"/><rect x="482" y="24" width="6" height="14" rx="2"/><rect x="494" y="14" width="6" height="34" rx="2"/><rect x="504" y="20" width="6" height="22" rx="2"/>
+                </g>
+              </svg>
+              <div class="mock-sliders">
+                <label>Âm lượng 100%–250% <input type="range" min="100" max="250" value="180" id="mockVol"></label>
+                <label>Tốc độ 1.0x / 1.25x / 1.5x <input type="range" min="1" max="1.5" step="0.25" value="1.25" id="mockSpeed"></label>
+              </div>
+              <div class="mock-actions">
+                <button type="button" class="mock-chip" data-toast="Chuẩn hóa Peak 98% hoàn tất!">Chuẩn hóa Peak 98%</button>
+                <button type="button" class="mock-chip" data-toast="▶ Đang nghe thử âm thanh trên trình duyệt...">▶ Nghe thử</button>
+                <button type="button" class="mock-chip" data-toast="Đặt lại đoạn cắt MP3/WAV...">Đổi bằng file MP3/WAV</button>
+              </div>
+              <div class="mock-toast" id="mockToast" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="box highlight">
+          <h4>👋 Âm thanh chào khởi động (Bản 2)</h4>
+          <p>Thanh nổi dưới Bộ nhớ Flash gồm: <strong>🔊 Tiếng chào: BẬT / 🔇 Tiếng chào: TẮT</strong>, dropdown <strong>Slot 0–17</strong> (mặc định <strong>Slot 5</strong>), <strong>▶ Nghe thử</strong>, <strong>💾 Lưu âm chào</strong> (ghi <code>boot_config.json</code> và build lại <code>sound_bank.bin</code> khi chạy local).</p>
+        </div>
+        <div class="box">
+          <h4>🎵 Thư viện mẫu (18+)</h4>
+          <p>Toàn bộ 18 âm mẫu nhúng sẵn gồm vịt, bò, cảnh sát, âm chào VF3, meme, động cơ siêu xe. Chọn rồi nghe thử hoặc gán thẳng vào Slot đang chọn.</p>
+        </div>
+        <div class="box">
+          <h4>📁 Đổi bằng file MP3/WAV</h4>
+          <p>Tải file từ <a class="inline-link" href="https://tiengdong.com/" target="_blank" rel="noopener">tiengdong.com</a> hoặc điện thoại, bấm <strong>Đổi bằng file MP3/WAV</strong>, kéo chuột cắt đoạn trên sóng âm.</p>
+        </div>
+        <div class="box">
+          <h4>🔊 Âm lượng &amp; Tốc độ</h4>
+          <p>Kéo thanh <strong>Âm lượng 100%–250%</strong>, chọn tốc độ <strong>1.0x / 1.25x / 1.5x</strong>, bấm <strong>Chuẩn hóa Peak 98%</strong> để tiếng vang đều và to tối đa.</p>
+        </div>
+        <div class="box">
+          <h4>📦 Xuất sound_bank.bin</h4>
+          <p>Tải file gói âm thanh về máy để nạp offline bằng <code>esptool.exe</code>, chia sẻ cho nhau hoặc lưu trữ bản sao.</p>
+        </div>
+        <div class="box">
+          <h4>⚡ Nạp Còi Xe / 🛠️ Tự Dò &amp; Nạp</h4>
+          <p>Nạp qua Web Serial vào Flash <code>0x1E0000</code>, khoảng 3 giây. Chạy bản local có thêm nút <strong>🛠️ Tự Dò &amp; Nạp (esptool)</strong> để tự tìm cổng USB ESP32-C3.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-compare">
+      <div class="section-head">
+        <div class="section-num">04</div>
+        <div class="section-title-wrap">
+          <h2>So Sánh Speed FX Pro Với Mô-Đun Thông Thường</h2>
+          <p>Vì sao một cụm còi xe máy lại phản xạ nhanh, dễ đổi tiếng và an toàn trên đường</p>
+        </div>
+        <span class="badge purple">BẢNG SO SÁNH</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tiêu chí</th>
+              <th>Speed FX Pro (Duck Cop)</th>
+              <th>Mô-đun MP3 thông thường</th>
+              <th>Còi cơ / mạch 555</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-good">
+              <td>Khởi động</td>
+              <td>Bản 1: Fast Boot <strong>&lt; 1 ms</strong>, 0% WiFi/LwIP</td>
+              <td>Trễ 1–2 giây do khởi tạo SD/WiFi</td>
+              <td>Nhanh nhưng chỉ 1 tiếng cố định</td>
+            </tr>
+            <tr>
+              <td>Âm thanh</td>
+              <td><strong>18 âm mẫu</strong>, hỗ trợ tối đa <strong>20 slot</strong>, tự fallback Slot 0</td>
+              <td>Phụ thuộc thẻ nhớ, dễ hụt file</td>
+              <td>1 tiếng còi đơn điệu</td>
+            </tr>
+            <tr>
+              <td>Đổi tiếng trên xe</td>
+              <td>Nhấn nhả nhanh <code>BOOT 35–1500 ms</code> hoặc nút phụ <code>GPIO1</code>, không cần app</td>
+              <td>Phải tháo thẻ/nạp lại máy tính</td>
+              <td>Không đổi được</td>
+            </tr>
+            <tr>
+              <td>Nạp nhạc</td>
+              <td>Web Studio 1-Click (Web Serial ~3s) hoặc <code>nap_tieng_coi.bat</code></td>
+              <td>Copy file thủ công vào thẻ microSD</td>
+              <td>Không hỗ trợ</td>
+            </tr>
+            <tr>
+              <td>Chống tiếng bụp</td>
+              <td>PWM giữ DC trung tâm khi rảnh, RC 1kΩ + 100nF</td>
+              <td>Thường pop khi bật nguồn</td>
+              <td>Không có bộ lọc RC chuyên dụng</td>
+            </tr>
+            <tr class="row-good">
+              <td>Bản 2 thông minh</td>
+              <td><strong>3 kênh TRIG Active HIGH</strong>: xi nhan, phanh/stop, số lùi + âm chào + WiFi Portal tự tắt sau 2 phút timeout</td>
+              <td>Thường 1 kênh hoặc không có portal</td>
+              <td>Chỉ kích bằng 1 nguồn</td>
+            </tr>
+            <tr>
+              <td>Độ bền xe máy</td>
+              <td>Đổ keo silicon nguyên khối, chống nước, chống rung</td>
+              <td>Mạch hở dễ vào nước</td>
+              <td>Bền nhưng không đổi âm</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-wiring">
+      <div class="section-head">
+        <div class="section-num">05</div>
+        <div class="section-title-wrap">
+          <h2>Sơ Đồ Lắp Đặt &amp; Đấu Dây Trên Xe Máy</h2>
+          <p>Nhấp vào từng đường dây / mạch trong sơ đồ bên dưới để xem chức năng chi tiết</p>
+        </div>
+        <span class="badge cyan">3 BƯỚC LẮP</span>
+      </div>
+      <div class="grid-3">
+        <div class="box highlight">
+          <div class="step-num">01</div>
+          <h4>Cấp Nguồn 12V &amp; Mass</h4>
+          <p><span class="wire-tag wire-red">DÂY ĐỎ (+)</span> đấu dây dương sau rơ-le xi nhan (Bản 1) hoặc dây ACC (Bản 2). <span class="wire-tag wire-black">DÂY ĐEN (-)</span> bắt ốc sườn kim loại xe (Mass).</p>
+        </div>
+        <div class="box">
+          <div class="step-num">02</div>
+          <h4>Gắn Nút Đổi Tiếng Tay Lái</h4>
+          <p>Kẹp nút bấm phụ đi kèm lên ghi-đông hoặc gần cùm tay lái (Active LOW, nối về <code>GPIO1</code> và mass) để đổi tiếng bất cứ lúc nào khi đang chạy xe.</p>
+        </div>
+        <div class="box">
+          <div class="step-num">03</div>
+          <h4>Cố Định Củ Loa</h4>
+          <p>Bắt loa vào hốc mặt nạ hoặc dưới yếm thoáng nước. Hướng miệng loa chúc nhẹ xuống đất để thoát nước mưa và tránh xịt rửa áp lực cao trực tiếp.</p>
+        </div>
+      </div>
+
+      <div class="tab-bar" style="margin-top:18px;">
+        <button type="button" class="tab-btn active" data-fw="ban1">🔌 Sơ đồ Bản 1 — ban_1_no_wifi</button>
+        <button type="button" class="tab-btn" data-fw="ban2">📡 Sơ đồ Bản 2 — ban_2_smart_wifi (3 kênh TRIG)</button>
+      </div>
+
+      <div class="wiring-stage">
+        <svg viewBox="0 0 960 390" role="img" aria-label="Sơ đồ đấu dây Còi Xe Thông Minh Speed FX Pro">
+          <defs>
+            <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#b026ff" stop-opacity="0.2"/>
+            </linearGradient>
+          </defs>
+
+          <g class="wire-el" data-wire="power" style="color:#ff2a5f">
+            <rect x="24" y="112" width="128" height="54" rx="10" fill="#0d131f" stroke="#ff2a5f" stroke-width="2"/>
+            <text x="88" y="134" fill="#ff6b8f" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">ẮC QUY 12V</text>
+            <text x="88" y="152" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">DÂY ĐỎ (+) / ĐEN (-)</text>
+            <path d="M152 138 H188" stroke="#ff2a5f" stroke-width="3" fill="none"/>
+          </g>
+
+          <g class="wire-el" data-wire="buck" style="color:#ffaa00">
+            <rect x="188" y="112" width="122" height="54" rx="10" fill="#0d131f" stroke="#ffaa00" stroke-width="2"/>
+            <text x="249" y="134" fill="#ffc247" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">HẠ ÁP 5V</text>
+            <text x="249" y="152" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">BẢO VỆ QUÁ ÁP</text>
+            <path d="M310 138 H364" stroke="#ffaa00" stroke-width="3" fill="none"/>
+          </g>
+
+          <g class="wire-el" data-wire="mcu" style="color:#00f0ff">
+            <rect x="364" y="88" width="176" height="104" rx="12" fill="url(#gCyan)" stroke="#00f0ff" stroke-width="2"/>
+            <text x="452" y="112" fill="#ffffff" font-family="Outfit" font-size="14" font-weight="800" text-anchor="middle">ESP32-C3 SUPER MINI</text>
+            <text x="452" y="131" fill="#8ca0ba" font-family="JetBrains Mono" font-size="10" text-anchor="middle">RISC-V 160MHz • 4MB Flash</text>
+            <text x="452" y="149" fill="#00f0ff" font-family="JetBrains Mono" font-size="10" text-anchor="middle">GPIO3 AUDIO • GPIO9 BOOT</text>
+            <text x="452" y="167" fill="#00ff88" font-family="JetBrains Mono" font-size="10" text-anchor="middle">GPIO8 LED • GPIO1 EXT BTN</text>
+          </g>
+
+          <g class="wire-el" data-wire="audio" style="color:#00f0ff">
+            <path d="M540 134 H598" stroke="#00f0ff" stroke-width="3" fill="none"/>
+            <rect x="598" y="108" width="126" height="48" rx="10" fill="#0d131f" stroke="#00f0ff" stroke-width="2"/>
+            <text x="661" y="129" fill="#9defff" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">RC 1kΩ + 100nF</text>
+            <text x="661" y="144" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">PWM 156.25 kHz</text>
+            <path d="M724 132 H766" stroke="#00f0ff" stroke-width="3" fill="none"/>
+          </g>
+
+          <g class="wire-el" data-wire="amp" style="color:#00ff88">
+            <rect x="766" y="105" width="124" height="54" rx="10" fill="#0d131f" stroke="#00ff88" stroke-width="2"/>
+            <text x="828" y="126" fill="#00ff88" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">PAM8403 / PAM8610</text>
+            <text x="828" y="144" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">2x3W / 15W • LOA</text>
+          </g>
+
+          <g class="wire-el" data-wire="boot" style="color:#ffaa00">
+            <rect x="286" y="242" width="150" height="44" rx="10" fill="#0d131f" stroke="#ffaa00" stroke-width="2"/>
+            <text x="361" y="261" fill="#ffc247" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">NÚT BOOT GPIO9</text>
+            <text x="361" y="276" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9" text-anchor="middle">35ms–1.5s đổi • ≥3s WiFi</text>
+            <path d="M398 242 V192" stroke="#ffaa00" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+          </g>
+
+          <g class="wire-el" data-wire="led" style="color:#00ff88">
+            <rect x="468" y="242" width="132" height="44" rx="10" fill="#0d131f" stroke="#00ff88" stroke-width="2"/>
+            <text x="534" y="261" fill="#00ff88" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">LED GPIO8</text>
+            <text x="534" y="276" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9" text-anchor="middle">Active LOW báo trạng thái</text>
+            <path d="M502 242 V192" stroke="#00ff88" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/>
+          </g>
+
+          <g id="fwTrigBan1">
+            <g class="wire-el" data-wire="trigger" style="color:#ffaa00">
+              <rect x="24" y="242" width="222" height="74" rx="10" fill="#0d131f" stroke="#ffaa00" stroke-width="2"/>
+              <text x="135" y="263" fill="#ffc247" font-family="JetBrains Mono" font-size="11" font-weight="700" text-anchor="middle">BẢN 1: XUNG XI NHAN / PHANH 12V</text>
+              <text x="135" y="281" fill="#8ca0ba" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">+ NÚT PHỤ GPIO1 (ACTIVE LOW)</text>
+              <text x="135" y="298" fill="#00ff88" font-family="JetBrains Mono" font-size="9.5" text-anchor="middle">TỰ PHÁT LẶP • NGHỈ 1500 ms</text>
+              <path d="M246 278 H364 V172" stroke="#ffaa00" stroke-width="2.5" fill="none"/>
+            </g>
+          </g>
+
+          <g id="fwTrigBan2">
+            <g class="wire-el" data-wire="trig1" style="color:#00f0ff">
+              <rect x="24" y="206" width="222" height="36" rx="9" fill="#0d131f" stroke="#00f0ff" stroke-width="2"/>
+              <text x="135" y="228" fill="#9defff" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">GPIO1 • XI NHAN (ACTIVE HIGH)</text>
+              <path d="M246 224 H340 V192" stroke="#00f0ff" stroke-width="2.5" fill="none"/>
+            </g>
+            <g class="wire-el" data-wire="trig2" style="color:#00ff88">
+              <rect x="24" y="252" width="222" height="36" rx="9" fill="#0d131f" stroke="#00ff88" stroke-width="2"/>
+              <text x="135" y="274" fill="#b5ffd9" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">GPIO5 • PHANH / STOP (ACTIVE HIGH)</text>
+              <path d="M246 270 H352 V192" stroke="#00ff88" stroke-width="2.5" fill="none"/>
+            </g>
+            <g class="wire-el" data-wire="trig3" style="color:#b026ff">
+              <rect x="24" y="298" width="222" height="36" rx="9" fill="#0d131f" stroke="#b026ff" stroke-width="2"/>
+              <text x="135" y="320" fill="#d47bff" font-family="JetBrains Mono" font-size="10.5" font-weight="700" text-anchor="middle">GPIO4 • SỐ LÙI / NÚT PHỤ (HIGH)</text>
+              <path d="M246 316 H364 V192" stroke="#b026ff" stroke-width="2.5" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="wire-info" id="wireInfo"><strong>💡 Mẹo:</strong> Nhấp chuột vào bất kỳ khối mạch hoặc đường dây nào trong sơ đồ để xem giải thích kết nối thực tế.</div>
+
+      <div class="table-wrap" style="margin-top:16px;">
+        <table>
+          <thead>
+            <tr><th>Chân / Linh kiện</th><th>Chức năng</th><th>Active / Giá trị</th><th>Ghi chú</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GPIO3</code></td><td>Audio PWM LEDC 8-bit 156.25 kHz</td><td>Ra loa qua RC 1kΩ + 100nF</td><td>Tới PAM8403 (2x3W) hoặc PAM8610 (15W)</td></tr>
+            <tr><td><code>GPIO1</code></td><td>Bản 1: Nút phụ / Bản 2: TRIG_1 Xi nhan</td><td>Active LOW (nút) / Active HIGH (TRIG)</td><td>Debounce 15 ms ở chế độ TRIG</td></tr>
+            <tr><td><code>GPIO5</code></td><td>Bản 2: TRIG_2 Phanh / Stop</td><td>Active HIGH</td><td>Mặc định Slot 1, phát 1 lần</td></tr>
+            <tr><td><code>GPIO4</code></td><td>Bản 2: TRIG_3 Số lùi / Nút phụ</td><td>Active HIGH</td><td>Mặc định Slot 2, lặp khi giữ HIGH</td></tr>
+            <tr><td><code>GPIO8</code></td><td>LED báo trạng thái</td><td>Active LOW</td><td>Báo nguồn / WiFi / phát âm</td></tr>
+            <tr><td><code>GPIO9</code></td><td>Nút BOOT</td><td>Nhấn xuống mass</td><td>35–1500 ms đổi tiếng • ≥ 3000 ms bật WiFi (Bản 2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-operate">
+      <div class="section-head">
+        <div class="section-num">06</div>
+        <div class="section-title-wrap">
+          <h2>Hướng Dẫn Vận Hành Trên Xe</h2>
+          <p>Thao tác thật đơn giản: 1 nút BOOT xử lý cả đổi tiếng lẫn bật WiFi</p>
+        </div>
+        <span class="badge green">THAO TÁC NHANH</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Thao tác</th><th>Điều kiện</th><th>Kết quả</th><th>Lưu nhớ</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-good">
+              <td>Đổi tiếng (Bản 1)</td>
+              <td>Bật khóa xe • nhấn nhả nhanh <code>GPIO1</code> hoặc <code>BOOT GPIO9</code> từ <strong>35 ms – 1500 ms</strong></td>
+              <td>Xoay vòng Slot 0 → 17 → 0, phát thử tiếng mới</td>
+              <td>Lưu RTC SRAM + NVS <code>coi_config/slot</code></td>
+            </tr>
+            <tr class="row-good">
+              <td>Đổi tiếng theo kênh (Bản 2)</td>
+              <td>Kênh TRIG đang <strong>HIGH</strong> • nhấn nhả nhanh <code>BOOT</code> <strong>35 ms – 1.5 s</strong></td>
+              <td>Đổi slot riêng kênh đó và phát thử ngay</td>
+              <td>Lưu NVS <code>chX_slot</code></td>
+            </tr>
+            <tr class="row-warn">
+              <td>Bật WiFi Portal (Bản 2)</td>
+              <td>Giữ <strong>BOOT ≥ 3 giây</strong> (≥ 3000 ms)</td>
+              <td>Mở SoftAP <code>COI-XE-SMART</code> tại <code>http://192.168.4.1</code></td>
+              <td>Không lưu trạng thái • tự tắt sau <strong>2 phút timeout (120000 ms)</strong></td>
+            </tr>
+            <tr>
+              <td>Kích xi nhan / phanh / số lùi</td>
+              <td>Bản 2: <code>GPIO1</code>, <code>GPIO5</code>, <code>GPIO4</code> Active HIGH</td>
+              <td>Chế độ <code>0</code> phát 1 lần • chế độ <code>1</code> lặp khi giữ HIGH</td>
+              <td>NVS <code>chX_slot</code>, <code>chX_mode</code></td>
+            </tr>
+            <tr>
+              <td>Âm chào khởi động</td>
+              <td>Bản 2 bật ACC, không kênh nào HIGH</td>
+              <td>Phát <strong>Slot 5 — Chào khởi CarPlay VF3</strong> (hoặc slot đã chọn)</td>
+              <td>NVS khi lưu từ Web Portal/BOOT, nếu chưa có dùng header <code>sound_bank.bin</code></td>
+            </tr>
+            <tr>
+              <td>Tự phát lặp còi</td>
+              <td>Bản 1 giữ xung xi nhan/phanh</td>
+              <td>Lặp lại âm với khoảng nghỉ <strong>1500 ms</strong></td>
+              <td>Tức thì, Fast Boot &lt; 1 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-sounds">
+      <div class="section-head">
+        <div class="section-num">07</div>
+        <div class="section-title-wrap">
+          <h2>18 Âm Thanh Mặc Định Trong Sound Bank</h2>
+          <p>Lọc theo nhóm để xem nhanh • thêm tối đa 20 slot, file mẫu ở <code>sounds_sample/</code></p>
+        </div>
+        <span class="badge amber">18 / 20 SLOT</span>
+      </div>
+      <div class="tab-bar filter-bar" id="soundFilters">
+        <button type="button" class="filter-btn active" data-filter="all">Tất cả (18)</button>
+        <button type="button" class="filter-btn" data-filter="coi">Còi xe</button>
+        <button type="button" class="filter-btn" data-filter="dongvat">Động vật</button>
+        <button type="button" class="filter-btn" data-filter="haihuoc">Hài hước &amp; giọng</button>
+        <button type="button" class="filter-btn" data-filter="xehoi">Xe hơi</button>
+      </div>
+      <div class="slot-grid" id="slotGrid">
+        <div class="slot-card" data-cat="coi"><div class="slot-icon">🦆</div><div><div class="slot-idx">SLOT 00</div><div class="slot-name">Vịt Còi Xe Chuẩn</div><div class="slot-desc">Duck 2 — đanh giòn, kêu to</div><div class="slot-flags"><span class="tag safe">FALLBACK AN TOÀN</span></div></div></div>
+        <div class="slot-card" data-cat="coi"><div class="slot-icon">🦆</div><div><div class="slot-idx">SLOT 01</div><div class="slot-name">Vịt Kêu Đơn</div><div class="slot-desc">Duck 1 — quạc dứt khoát 1 nhịp</div></div></div>
+        <div class="slot-card" data-cat="coi"><div class="slot-icon">🦆</div><div><div class="slot-idx">SLOT 02</div><div class="slot-name">Vịt Còi Đôi</div><div class="slot-desc">Double Quack — quạc 2 nhịp</div></div></div>
+        <div class="slot-card" data-cat="dongvat"><div class="slot-icon">🐮</div><div><div class="slot-idx">SLOT 03</div><div class="slot-name">Bò Rống</div><div class="slot-desc">Cow Mooing — trầm ấm, hài hước</div></div></div>
+        <div class="slot-card" data-cat="coi"><div class="slot-icon">🚨</div><div><div class="slot-idx">SLOT 04</div><div class="slot-name">Còi Cảnh Sát</div><div class="slot-desc">Police Siren — hụ còi ưu tiên</div></div></div>
+        <div class="slot-card" data-cat="xehoi"><div class="slot-icon">👋</div><div><div class="slot-idx">SLOT 05</div><div class="slot-name">Chào Khởi CarPlay VF3</div><div class="slot-desc">Âm chào khởi động mặc định Bản 2</div><div class="slot-flags"><span class="tag boot">MẶC ĐỊNH BẢN 2</span></div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">🎵</div><div><div class="slot-idx">SLOT 06</div><div class="slot-name">Dragon Wow</div><div class="slot-desc">Tiếng WOW meme vui nhộn</div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">👋</div><div><div class="slot-idx">SLOT 07</div><div class="slot-name">Hello Thằng Em</div><div class="slot-desc">Lời chào hài hước</div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">👋</div><div><div class="slot-idx">SLOT 08</div><div class="slot-name">Hi Chào Cậu</div><div class="slot-desc">Lời chào nhanh gọn</div></div></div>
+        <div class="slot-card" data-cat="dongvat"><div class="slot-icon">🐕</div><div><div class="slot-idx">SLOT 09</div><div class="slot-name">Chó Sủa</div><div class="slot-desc">Guard Dog — gâu gâu đanh</div></div></div>
+        <div class="slot-card" data-cat="dongvat"><div class="slot-icon">🐐</div><div><div class="slot-idx">SLOT 10</div><div class="slot-name">Dê Cừu</div><div class="slot-desc">Be-e-e hài hước</div></div></div>
+        <div class="slot-card" data-cat="dongvat"><div class="slot-icon">🐓</div><div><div class="slot-idx">SLOT 11</div><div class="slot-name">Gà Gáy</div><div class="slot-desc">Rooster Crow — o-o-o đanh giòn</div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">😮</div><div><div class="slot-idx">SLOT 12</div><div class="slot-name">Meme Wow</div><div class="slot-desc">Anime WOW meme</div></div></div>
+        <div class="slot-card" data-cat="dongvat"><div class="slot-icon">🦆</div><div><div class="slot-idx">SLOT 13</div><div class="slot-name">Vịt Quạc Thật</div><div class="slot-desc">Real Duck Quack 100%</div></div></div>
+        <div class="slot-card" data-cat="xehoi"><div class="slot-icon">🏎️</div><div><div class="slot-idx">SLOT 14</div><div class="slot-name">Động Cơ Siêu Xe</div><div class="slot-desc">Tiếng máy siêu xe gầm vang</div></div></div>
+        <div class="slot-card" data-cat="xehoi"><div class="slot-icon">🏍️</div><div><div class="slot-idx">SLOT 15</div><div class="slot-name">Xe Máy Chạy</div><div class="slot-desc">Tiếng pô xe máy</div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">🎙️</div><div><div class="slot-idx">SLOT 16</div><div class="slot-name">Giọng Anh Ba Quá Vay</div><div class="slot-desc">Giọng nói meme hài hước</div></div></div>
+        <div class="slot-card" data-cat="haihuoc"><div class="slot-icon">🎵</div><div><div class="slot-idx">SLOT 17</div><div class="slot-name">Yamate Kudasai</div><div class="slot-desc">Sound Effect TikTok</div></div></div>
+      </div>
+      <div class="alert info"><span>📂</span><div>Bạn có thể thêm tối đa <strong>20 Slot</strong> (hiện dùng 18). File mẫu nằm trong <code>01_NAP_NHAC_NHANH/sounds_sample/</code>.</div></div>
+    </section>
+
+    <section class="section-card" id="chap-flash">
+      <div class="section-head">
+        <div class="section-num">08</div>
+        <div class="section-title-wrap">
+          <h2>Nạp Nhạc 4 Cách &amp; Cổng WiFi Portal</h2>
+          <p>Chọn cách online 1-Click, offline bằng <code>nap_tieng_coi.bat</code>, thả file WAV vào <code>sounds_input</code>, hoặc WiFi Mini Studio không cần cáp USB</p>
+        </div>
+        <span class="badge cyan">FLASH GUIDE</span>
+      </div>
+      <div class="grid-2">
+        <div class="box highlight">
+          <h4>① Online — Web Serial (~3 giây)</h4>
+          <p>Cắm cáp USB Type-C <strong>truyền dữ liệu</strong> vào máy tính / Android OTG. Mở Chrome/Edge, truy cập <a class="inline-link" href="https://phamngocty.github.io/duck-cop-web/" target="_blank" rel="noopener">phamngocty.github.io/duck-cop-web</a>, chọn Slot, chọn tiếng hoặc <strong>Đổi bằng file MP3/WAV</strong>, nghe thử rồi bấm <strong>⚡ Nạp Còi Xe (Web Serial)</strong>, chọn cổng <code>USB Serial Device</code>.</p>
+        </div>
+        <div class="box cyan-tint">
+          <h4>② Offline — <code>nap_tieng_coi.bat</code></h4>
+          <p>Nhấp đúp <code>nap_tieng_coi.bat</code> ở thư mục gốc. Có <strong>Python 3</strong> → tự mở Web Studio local <code>http://127.0.0.1:8765</code> (hoặc cổng trống kế tiếp). Không có Python → tự động mở trang Online và hỏi nạp <code>sound_bank.bin</code> bằng <code>esptool.exe</code> (bấm <code>Y</code>).</p>
+        </div>
+        <div class="box">
+          <h4>③ Thả file WAV &amp; chạy CLI</h4>
+          <p>Thả file vào <code>01_NAP_NHAC_NHANH/sounds_input</code>, đổi tên <code>slot0.wav</code>, <code>slot1.wav</code>… rồi chạy <code>python 01_NAP_NHAC_NHANH\build_sound_bank.py --flash</code>. Gói <code>sound_bank.bin</code> luôn chứa đủ 18–20 slot nên cần nạp lại toàn bộ.</p>
+        </div>
+        <div class="box highlight">
+          <h4>④ Không cần dây USB — WiFi Mini Studio (Bản 2)</h4>
+          <p>Giữ <strong>BOOT ≥ 3 giây</strong> → kết nối WiFi <code>COI-XE-SMART</code> → mở <code>http://192.168.4.1</code> → tab <strong>🎵 Nạp tiếng mới (Studio Mini)</strong>. Trang tự hiển thị danh sách slot hiện có trên mạch; bấm <strong>▶ Nghe thử</strong> hoặc <strong>🗑️ Xóa</strong> slot (luôn giữ ít nhất 1 slot). Chọn thêm MP3/WAV mới → trình duyệt điện thoại tự giải mã (Web Audio API), cắt đoạn, chuẩn hóa và gửi PCM 8-bit vào Flash (tối đa 20 slot / ~2.1 MB); mạch tự khởi động lại. Slot không xóa được giữ nguyên, file mới được thêm nối tiếp; cấu hình kênh / âm chào được giữ nguyên và tự đánh lại số slot. Cần thư viện 18 âm mẫu, sóng âm chi tiết hoặc chỉnh âm lượng: dùng Web Studio USB hoặc <code>nap_tieng_coi.bat</code>.</p>
+        </div>
+      </div>
+      <div class="alert warn" style="margin-top:14px;">
+        <span>⚠️</span>
+        <div><strong>Lưu ý cáp &amp; cổng COM:</strong> dùng cáp Type-C <strong>data</strong> (không dùng cáp sạc 2 lõi). Nếu hộp thoại không thấy cổng COM: giữ nút <code>BOOT</code> trên mạch rồi cắm lại cáp, bỏ tích “Chỉ hiện cổng USB ESP32” để xem tất cả cổng (esptool tự bỏ qua COM1/Bluetooth và chỉ nhận VID 303A/1A86/10C4/0403).</div>
+      </div>
+
+      <div class="grid-3" style="margin-top:16px;">
+        <div class="box"><h4>📂 Thư mục giao khách</h4><p><code>nap_tieng_coi.bat</code> • <code>huong-dan.html</code> • thư mục <code>01_NAP_NHAC_NHANH/</code>.</p></div>
+        <div class="box"><h4>🧰 Bên trong 01_NAP_NHAC_NHANH</h4><p><code>index.html</code> (Web Studio), <code>convert_audio.py</code> (máy chủ local), <code>build_sound_bank.py</code>, <code>esptool.exe</code>, <code>esptool-bundle.js</code>, <code>sound_bank.bin</code>, <code>boot_config.json</code>, <code>ch_config.json</code>.</p></div>
+        <div class="box"><h4>🎵 Thư mục âm thanh</h4><p><code>sounds_sample/</code> chứa 18 file mẫu sẵn có; <code>sounds_input/</code> là nơi thả file <code>slot0.wav</code>… để build offline.</p></div>
+      </div>
+
+      <div id="portal" style="margin-top:22px; padding-top:18px; border-top:1px solid var(--border-dim);">
+        <div class="section-head" style="border-bottom:none; padding-bottom:4px; margin-bottom:12px;">
+          <div class="section-num">📡</div>
+          <div class="section-title-wrap">
+            <h2>WiFi Portal 2 Phút — Cấu Hình &amp; Nạp Nhạc Không Cần Dây USB</h2>
+            <p>Bản 2: giữ BOOT ≥ 3 giây để bật WiFi <code>COI-XE-SMART</code> • 2 tab: <strong>⚙️ Cấu hình xe</strong> + <strong>🎵 Nạp tiếng mới (Studio Mini)</strong> • không lưu trạng thái • tự tắt sau 2 phút timeout (120000 ms)</p>
+          </div>
+          <span class="badge green">TIMEOUT 120s</span>
+        </div>
+        <div class="portal-grid">
+          <div class="grid-auto">
+            <div class="box cyan-tint"><div class="step-num">1</div><h4>Giữ BOOT ≥ 3 giây</h4><p>Trên mạch firmware <strong>Bản 2</strong>, giữ nút <code>BOOT</code> ít nhất 3000 ms để bật SoftAP <code>COI-XE-SMART</code>. Mặc định WiFi TẮT khi cấp nguồn.</p></div>
+            <div class="box highlight"><div class="step-num">2</div><h4>Kết nối điện thoại</h4><p>Vào WiFi điện thoại chọn <strong>COI-XE-SMART</strong>. DNS captive portal tự bật trang cấu hình; nếu không tự mở, nhập <code>http://192.168.4.1</code>.</p></div>
+            <div class="box amber-tint"><div class="step-num">3</div><h4>Tab ⚙️ Cấu hình xe hoặc 🎵 Studio Mini</h4><p>Tab <strong>Cấu hình xe</strong>: chọn slot + chế độ phát 1 lần / lặp khi giữ HIGH cho 3 kênh, hoặc chọn Âm chào khởi động → <strong>Lưu vào NVS</strong> → <strong>Test</strong>. Tab <strong>🎵 Nạp tiếng mới (Studio Mini)</strong>: xem số slot hiện có trên mạch, bấm <strong>🗑️ Xóa</strong> bớt slot (luôn giữ ít nhất 1 slot) hoặc chọn thêm MP3/WAV → giải mã/cắt đoạn ngay trên trình duyệt → <strong>🚀 Nạp vào Flash</strong> (slot không xóa được giữ nguyên, cấu hình kênh / âm chào tự đánh lại số slot; tối đa 20 slot / ~2.1 MB, mạch tự khởi động lại). WiFi không lưu trạng thái, tự tắt sau <strong>2 phút</strong>.</p></div>
+          </div>
+          <div class="phone-mock" aria-label="Mô phỏng giao diện WiFi Portal trên điện thoại">
+            <div class="phone-notch"></div>
+            <div class="phone-status"><span>ESP32-C3</span><span>2:00 timeout</span></div>
+            <div class="phone-ssid">📶 COI-XE-SMART</div>
+            <div class="phone-card"><strong>🔌 Cấu hình 3 kênh TRIG</strong><span>GPIO1 Xi nhan • Slot 0</span><span>GPIO5 Phanh • Slot 1</span><span>GPIO4 Số lùi • Slot 2 (lặp)</span></div>
+            <div class="phone-card"><strong>👋 Âm thanh chào khởi động</strong><span>Bật • Slot 5 — CarPlay VF3</span><div class="phone-btn">Lưu vào NVS • Test</div></div>
+            <div class="phone-card"><strong>🎵 Nạp tiếng mới (Studio Mini)</strong><span>Xem/xóa slot hiện có, thêm MP3/WAV → ghi Flash</span><div class="phone-btn">🚀 Nạp vào Flash</div></div>
+            <div class="phone-card"><strong>⏱ Tự tắt sau 120s</strong><span>Không lưu trạng thái WiFi</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="chap-specs">
+      <div class="section-head">
+        <div class="section-num">09</div>
+        <div class="section-title-wrap">
+          <h2>Thông Số Kỹ Thuật, Xử Lý Sự Cố &amp; FAQ</h2>
+          <p>Tổng hợp linh kiện, cấu trúc bộ nhớ và trả lời nhanh câu hỏi thường gặp</p>
+        </div>
+        <span class="badge purple">DATASHEET</span>
+      </div>
+
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-label">Vi điều khiển</div><div class="spec-val">ESP32-C3 Super Mini<small>RISC-V 160 MHz • Flash 4 MB • SRAM 320 KB</small></div></div>
+        <div class="spec-item"><div class="spec-label">Âm thanh</div><div class="spec-val">LEDC PWM 8-bit 156.25 kHz<small>Chân GPIO3 • giữ DC trung tâm chống pop</small></div></div>
+        <div class="spec-item"><div class="spec-label">Bộ lọc &amp; Khuếch đại</div><div class="spec-val">RC 1kΩ + 100nF → PAM8403<small>2x3W hoặc PAM8610 15W • loa ngoài</small></div></div>
+        <div class="spec-item"><div class="spec-label">Sound Bank</div><div class="spec-val">sound_bank.bin (~2.06 MB)<small>mmap Flash <code>0x1E0000</code> • tối đa 20 slot</small></div></div>
+        <div class="spec-item"><div class="spec-label">Âm thanh mặc định</div><div class="spec-val">18 âm mẫu<small>Fallback an toàn về Slot 0 • âm chào Slot 5</small></div></div>
+        <div class="spec-item"><div class="spec-label">Nhận diện firmware</div><div class="spec-val">Marker tại <code>0x10000</code><small><code>DUCK_FW_BAN1</code> / <code>DUCK_FW_BAN2</code></small></div></div>
+        <div class="spec-item"><div class="spec-label">Ngõ TRIG (Bản 2)</div><div class="spec-val">3 kênh Active HIGH<small>GPIO1 Xi nhan • GPIO5 Phanh • GPIO4 Số lùi • Debounce 15 ms</small></div></div>
+        <div class="spec-item"><div class="spec-label">Nút &amp; Ánh sáng</div><div class="spec-val">GPIO1 / GPIO9 / GPIO8<small>Nút phụ Active LOW • BOOT • LED Active LOW</small></div></div>
+        <div class="spec-item"><div class="spec-label">WiFi Portal (Bản 2)</div><div class="spec-val">COI-XE-SMART • 192.168.4.1<small>Bật khi BOOT ≥ 3s • timeout 120s • 2 tab: Cấu hình xe + Mini Studio nạp MP3/WAV</small></div></div>
+        <div class="spec-item"><div class="spec-label">Phiên bản</div><div class="spec-val">Speed FX Pro v2.1<small>2 biến thể firmware • chống nước nguyên khối</small></div></div>
+      </div>
+
+      <h3 style="font-size:17px; margin:22px 0 12px; color:var(--cyan);">🛠️ Xử Lý Sự Cố Nhanh</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th><th>Cách khắc phục</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Không thấy cổng COM</strong></td><td>Cáp sạc thiếu lõi data hoặc mạch đang chạy app</td><td>Dùng cáp data, giữ nút BOOT rồi cắm lại cáp; bỏ tích “Chỉ hiện cổng USB ESP32”; hoặc dùng <code>nap_tieng_coi.bat</code> / <code>esptool.exe</code>.</td></tr>
+            <tr><td><strong>Thấy COM1 / Bluetooth</strong></td><td>Hiện tất cả cổng tuần tự</td><td>Tick “Chỉ hiện cổng USB ESP32” để lọc VID 303A/1A86/10C4/0403.</td></tr>
+            <tr><td><strong>Nạp báo sai chip / không kết nối</strong></td><td>Nhiều mạch ESP cắm cùng lúc hoặc Serial Monitor chiếm cổng</td><td>Chọn đúng cổng USB Serial Device của ESP32-C3, đóng Serial Monitor trước khi nạp.</td></tr>
+            <tr><td><strong>Không thấy nút Âm chào / TRIG</strong></td><td>Tìm nhầm trong modal nạp</td><td>Thanh <strong>👋 Âm thanh chào khởi động</strong> và khung <strong>🔌 Cấu hình 3 kênh TRIG — Bản 2</strong> nằm ngay trang chính <code>index.html</code> dưới thanh Bộ nhớ Flash.</td></tr>
+            <tr><td><strong>Còi bị câm sau khi nạp</strong></td><td>Gói âm thanh lỗi hoặc slot trống</td><td>Firmware tự fallback về <strong>Slot 0</strong>; mở Web Studio chọn lại Slot 0 rồi nạp lại.</td></tr>
+            <tr><td><strong>WiFi Portal không thấy âm chào</strong></td><td>WiFi đã timeout 2 phút hoặc chưa nạp Bản 2 mới nhất</td><td>Kết nối đúng <code>COI-XE-SMART</code>, mở <code>192.168.4.1</code>, kéo xuống card Âm thanh chào khởi động; giữ BOOT ≥ 3 giây để bật lại.</td></tr>
+            <tr><td><strong>Nạp WiFi bị ngắt / quá 2 phút</strong></td><td>Màn hình khóa hoặc WiFi ngắt giữa lúc gửi 2 MB</td><td>Giữ màn hình sáng và kết nối COI-XE-SMART trong lúc nạp; bật lại WiFi (giữ BOOT ≥ 3s) và nạp lại. Nếu header đã ghi xong, firmware vẫn fallback Slot 0 an toàn.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:17px; margin:22px 0 12px; color:var(--green);">❓ Câu Hỏi Thường Gặp (FAQ)</h3>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>1. Còi có làm hao bình ắc quy xe máy không?</summary>
+          <div class="faq-a">Không. Cụm còi dùng mạch hạ áp hiệu suất cao &gt; 92%, chỉ tiêu thụ dòng khi phát âm. Khi không bấm còi, mạch ở trạng thái ngủ sâu gần như 0 mA (Bản 2 mặc định WiFi TẮT để tiết kiệm pin).</div>
+        </details>
+        <details class="faq-item">
+          <summary>2. Đi mưa hoặc rửa xe có cháy mạch không?</summary>
+          <div class="faq-a">Vi điều khiển và mạch công suất đã được TỰ LÀM ĐIỆN TỬ đổ keo silicon nguyên khối chống nước. Chỉ cần hướng miệng loa chúc xuống và tránh xịt vòi áp lực cao trực tiếp vào lòng loa.</div>
+        </details>
+        <details class="faq-item">
+          <summary>3. Nạp nhạc lỗi thì còi có bị câm không?</summary>
+          <div class="faq-a">Không. Firmware tự fallback về <strong>Slot 0 — Vịt Còi Xe Chuẩn</strong> nếu dữ liệu âm thanh lỗi hoặc trống, bảo đảm xe luôn có còi an toàn.</div>
+        </details>
+        <details class="faq-item">
+          <summary>4. Có cần cài ứng dụng điện thoại không?</summary>
+          <div class="faq-a">Không. Bạn dùng trình duyệt Chrome/Edge (máy tính hoặc Android OTG Web Serial), mở file <code>nap_tieng_coi.bat</code> khi offline, hoặc vào thẳng WiFi Portal <code>http://192.168.4.1</code> của Bản 2 (tab <strong>🎵 Nạp tiếng mới (Studio Mini)</strong> để nạp MP3/WAV không cần cáp USB).</div>
+        </details>
+        <details class="faq-item">
+          <summary>5. Vì sao WiFi Portal tự tắt sau 2 phút?</summary>
+          <div class="faq-a">Thiết kế có chủ đích: WiFi <code>COI-XE-SMART</code> không lưu trạng thái và tự tắt sau <strong>120000 ms (2 phút timeout)</strong> để tránh quên bật gây hao bình khi xe để lâu.</div>
+        </details>
+        <details class="faq-item">
+          <summary>6. Vì sao Bản 1 không phát âm chào khởi động?</summary>
+          <div class="faq-a">Bản 1 (<code>ban_1_no_wifi</code>) ưu tiên Fast Boot &lt; 1 ms và phản xạ theo xung xi nhan/phanh; khi nạp, công cụ nhận diện <code>DUCK_FW_BAN1</code> tại <code>0x10000</code> và tự tắt âm chào (<code>BOOT = 255</code>).</div>
+        </details>
+        <details class="faq-item">
+          <summary>7. Đổi tiếng trên xe rồi tắt khóa có bị mất không?</summary>
+          <div class="faq-a">Không. Bản 1 lưu RTC SRAM + NVS <code>coi_config/slot</code>; Bản 2 lưu NVS <code>chX_slot</code>, <code>chX_mode</code> và cấu hình âm chào, nên tháo ắc quy vẫn nhớ tiếng đã chọn.</div>
+        </details>
+        <details class="faq-item">
+          <summary>8. Có nạp tiếng mới qua WiFi không cần cáp USB được không?</summary>
+          <div class="faq-a">Được trên Bản 2 có firmware WiFi Portal mới: giữ BOOT ≥ 3s → vào <code>http://192.168.4.1</code> → tab <strong>🎵 Nạp tiếng mới (Studio Mini)</strong> → xem danh sách slot hiện có, bấm <strong>🗑️ Xóa</strong> bớt slot (luôn giữ ít nhất 1 slot) và/hoặc chọn thêm MP3/WAV → <strong>🚀 Nạp vào Flash</strong> (slot không xóa được giữ nguyên, file mới thêm nối tiếp, tối đa 20 slot / ~2.1 MB, tự khởi động lại). Cần đủ 18 âm mẫu hoặc chỉnh sóng âm/âm lượng chi tiết thì dùng Web Studio USB hoặc <code>nap_tieng_coi.bat</code>.</div>
+        </details>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="box"><h4>⌨️ Lệnh Nhanh</h4><p>Mở Studio local: <code>nap_tieng_coi.bat</code> hoặc <code>python 01_NAP_NHAC_NHANH\convert_audio.py</code><br>Build &amp; nạp: <code>python 01_NAP_NHAC_NHANH\build_sound_bank.py --flash</code><br>Nạp FW (nội bộ): <code>pio run -e ban_1_no_wifi -t upload</code> / <code>pio run -e ban_2_smart_wifi -t upload</code></p></div>
+        <div class="box cyan-tint"><h4>🔗 Liên Kết Chính Thức</h4><p>Web Studio: <a class="inline-link" href="https://phamngocty.github.io/duck-cop-web/" target="_blank" rel="noopener">phamngocty.github.io/duck-cop-web</a><br>Tải âm miễn phí: <a class="inline-link" href="https://tiengdong.com/" target="_blank" rel="noopener">tiengdong.com</a><br>Nạp nhanh offline: <a class="inline-link" href="nap_tieng_coi.bat">nap_tieng_coi.bat</a></p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Sản phẩm sáng chế &amp; sản xuất bởi <strong>TỰ LÀM ĐIỆN TỬ</strong> (Tác giả: Phạm Ngọc Tỷ)</p>
+      <div class="footer-links">
+        <a href="https://phamngocty.github.io/duck-cop-web/" target="_blank" rel="noopener">🌐 Web Studio (Web Serial)</a>
+        <a href="nap_tieng_coi.bat">⚡ Nạp nhanh (nap_tieng_coi.bat)</a>
+        <a href="https://tiengdong.com/" target="_blank" rel="noopener">🎵 Tải âm thanh miễn phí</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a href="https://www.tiktok.com/" target="_blank" rel="noopener">🎬 TikTok</a>
+      </div>
+      <p class="footer-copy">Bản quyền © 2026 TỰ LÀM ĐIỆN TỬ. Mọi quyền được bảo lưu.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var fwBan1 = document.getElementById('fwTrigBan1');
+      var fwBan2 = document.getElementById('fwTrigBan2');
+      var fwTabs = document.querySelectorAll('.tab-btn[data-fw]');
+      function selectFw(mode) {
+        if (!fwBan1 || !fwBan2) return;
+        fwBan1.style.display = mode === 'ban1' ? '' : 'none';
+        fwBan2.style.display = mode === 'ban2' ? '' : 'none';
+        fwTabs.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-fw') === mode);
+        });
+      }
+      fwTabs.forEach(function (btn) {
+        btn.addEventListener('click', function () { selectFw(btn.getAttribute('data-fw')); });
+      });
+      selectFw('ban1');
+
+      var wireMap = {
+        power: '<strong>Nguồn 12V:</strong> Dây đỏ (+) lấy điện sau rơ-le xi nhan (Bản 1) hoặc dây ACC (Bản 2), dây đen (-) bắt ốc sườn kim loại xe làm mass.',
+        buck: '<strong>Mạch hạ áp 5V:</strong> Tích hợp bảo vệ quá áp, hiệu suất &gt; 92%, cấp 5V ổn định cho ESP32-C3 và tầng khuếch đại.',
+        mcu: '<strong>ESP32-C3 Super Mini:</strong> RISC-V 160 MHz, 4MB Flash, 320KB SRAM. Đọc <code>sound_bank.bin</code> tại <code>0x1E0000</code> qua mmap.',
+        audio: '<strong>Đường âm thanh GPIO3:</strong> LEDC PWM 8-bit 156.25 kHz qua bộ lọc RC 1kΩ + 100nF để làm phẳng tín hiệu analog trước khi vào amp.',
+        amp: '<strong>PAM8403 (2x3W) hoặc PAM8610 (15W):</strong> Khuếch đại công suất đẩy củ loa; PWM giữ DC trung tâm khi rảnh giúp chống tiếng bụp.',
+        boot: '<strong>Nút BOOT (GPIO9):</strong> Nhấn nhả nhanh 35–1500 ms để đổi tiếng và phát thử; giữ ≥ 3 giây trên Bản 2 để bật WiFi Portal <code>COI-XE-SMART</code>.',
+        led: '<strong>LED trạng thái (GPIO8):</strong> Active LOW, báo nguồn, chế độ WiFi hoặc đang phát âm thanh.',
+        trigger: '<strong>Bản 1 — Kích xi nhan/phanh:</strong> Xung 12V đánh thức mạch &lt; 1 ms; nút phụ <code>GPIO1</code> Active LOW để xoay slot; tự phát lặp nghỉ 1500 ms.',
+        trig1: '<strong>Bản 2 — TRIG_1 (GPIO1 Xi nhan):</strong> Active HIGH, debounce 15 ms, mặc định Slot 0 phát 1 lần.',
+        trig2: '<strong>Bản 2 — TRIG_2 (GPIO5 Phanh/Stop):</strong> Active HIGH, debounce 15 ms, mặc định Slot 1 phát 1 lần.',
+        trig3: '<strong>Bản 2 — TRIG_3 (GPIO4 Số lùi/Nút phụ):</strong> Active HIGH, debounce 15 ms, mặc định Slot 2 lặp khi giữ HIGH.'
+      };
+      var wireInfo = document.getElementById('wireInfo');
+      var wireEls = document.querySelectorAll('.wire-el');
+      wireEls.forEach(function (el) {
+        el.addEventListener('click', function () {
+          var key = el.getAttribute('data-wire');
+          wireEls.forEach(function (w) { w.classList.remove('selected'); });
+          el.classList.add('selected');
+          if (wireInfo && wireMap[key]) wireInfo.innerHTML = wireMap[key];
+        });
+      });
+
+      var toast = document.getElementById('mockToast');
+      var toastTimer;
+      function showToast(msg) {
+        if (!toast) return;
+        toast.textContent = '✓ ' + msg;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.textContent = ''; }, 2600);
+      }
+      document.querySelectorAll('[data-toast]').forEach(function (btn) {
+        btn.addEventListener('click', function () { showToast(btn.getAttribute('data-toast')); });
+      });
+
+      var bootToggle = document.getElementById('mockBootToggle');
+      var bootSlot = document.getElementById('mockBootSlot');
+      var bootOn = true;
+      if (bootToggle) {
+        bootToggle.addEventListener('click', function () {
+          bootOn = !bootOn;
+          bootToggle.textContent = bootOn ? '🔊 Tiếng chào: BẬT' : '🔇 Tiếng chào: TẮT';
+          bootToggle.classList.toggle('on', bootOn);
+          bootToggle.classList.toggle('off', !bootOn);
+          if (bootSlot) bootSlot.textContent = bootOn ? 'Slot 5 — Chào khởi CarPlay VF3' : 'BOOT = 255 (TẮT)';
+        });
+      }
+
+      document.querySelectorAll('.trig-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var isHigh = card.classList.toggle('high');
+          var st = card.querySelector('.trig-state');
+          if (st) st.textContent = isHigh ? 'HIGH' : 'LOW';
+          showToast(card.getAttribute('data-trig') + (isHigh ? ' → HIGH (kích phát)' : ' → LOW'));
+        });
+      });
+
+      var slotTitle = document.getElementById('mockSlotTitle');
+      document.querySelectorAll('.mock-slot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mock-slot-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          if (slotTitle) slotTitle.textContent = btn.getAttribute('data-name');
+        });
+      });
+
+      var filters = document.querySelectorAll('.filter-btn');
+      var cards = document.querySelectorAll('#slotGrid .slot-card');
+      filters.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cat = btn.getAttribute('data-filter');
+          filters.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          cards.forEach(function (c) {
+            c.classList.toggle('hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+          });
+        });
+      });
+
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('.menu-bar a'));
+      var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+      function updateActive() {
+        var pos = window.scrollY + 130;
+        var current = 0;
+        sections.forEach(function (sec, idx) {
+          if (sec && sec.offsetTop <= pos) current = idx;
+        });
+        navLinks.forEach(function (a, idx) { a.classList.toggle('active', idx === current); });
+      }
+      window.addEventListener('scroll', updateActive, { passive: true });
+      updateActive();
+
+      var printBtn = document.getElementById('btnPrint');
+      if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+    })();
+  </script>
+</body>
+</html>
