@@ -485,11 +485,23 @@ def detect_flash_variant(port=None, baud="460800"):
     return None, last_err
 
 
+def _esptool_works(esptool_path):
+    """Kiểm tra esptool.exe thực sự chạy được (version >= 0).
+    Chặn case PyInstaller OneFile không extract được vào TEMP hỏng/bị chặn."""
+    try:
+        res = subprocess.run(
+            [esptool_path, "version"], capture_output=True, text=True, timeout=30
+        )
+        return res.returncode == 0
+    except Exception:
+        return False
+
+
 def find_esptool():
     """Tìm đường dẫn esptool trên máy tính"""
     # 0. Ưu tiên esptool.exe đi kèm ngay trong thư mục tools (100% độc lập, không cần Python)
     local_tool = os.path.join(SCRIPT_DIR, "esptool.exe")
-    if os.path.exists(local_tool):
+    if os.path.exists(local_tool) and _esptool_works(local_tool):
         return local_tool
 
     # 1. Thử gọi trực tiếp từ PATH
@@ -500,6 +512,11 @@ def find_esptool():
                 return cmd
         except Exception:
             pass
+
+    # 1b. Fallback esptool.exe cài kèm pip trong Scripts cùng Python hiện tại (khi bản đính kèm lỗi)
+    pip_esptool = os.path.join(os.path.dirname(sys.executable), "Scripts", "esptool.exe")
+    if os.path.exists(pip_esptool) and _esptool_works(pip_esptool):
+        return pip_esptool
 
     # 2. Tìm trong PlatformIO penv
     pio_py = os.path.expanduser("~/.platformio/penv/Scripts/python.exe")

@@ -15,7 +15,7 @@ Trang phát hành công khai cho **Duck Cop / Còi Xe ESP32-C3 Speed FX** của 
 | `index.html` | Web Studio nạp tiếng còi trực tuyến (Web Serial + công cụ sửa âm) |
 | `huong-dan.html` | Hướng dẫn sử dụng đầy đủ |
 | `esptool-bundle.js`, `esptool.exe` | Công cụ nạp ESP32-C3 dùng trong trình duyệt và offline Windows |
-| `sound_bank.bin` | Ngân hàng 18 âm mặc định |
+| `sound_bank.bin` | Ngân hàng 20 slot (19 âm mẫu + Slot 19 dự phòng) |
 | `GIAO KHACH/` | Gói giao khách hàng: hướng dẫn, `nap_tieng_coi.bat`, `01_NAP_NHAC_NHANH/` (Web Studio offline, script Python, `esptool.exe`, âm mẫu) |
 | `.nojekyll` | Tắt Jekyll để phục vụ file tĩnh nguyên trạng |
 | `LICENSE` | Giấy phép MIT |
